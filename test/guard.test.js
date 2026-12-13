@@ -121,3 +121,10 @@ test("summary leads with the verdict and lists the problems", () => {
   const ok = summary(judge({ quote: q(10, 1500), inTok, outTok }), inTok, outTok);
   assert.equal(ok, "OK to swap: SOL to USDC. Quote vs market: +0.00%.");
 });
+
+test("USDC's issuer freeze and mint authority are expected, not a block (seen live)", () => {
+  const usdc = tok({ address: USDC, symbol: "USDC", priceUsd: 1 });
+  const r = judge({ quote: q(10, 1500), inTok: tok({ symbol: "SOL", priceUsd: 150 }), outTok: usdc, outInfo: { mintAuthority: true, freezeAuthority: true, honeypot: false } });
+  assert.equal(r.verdict, "go");
+  assert.match(r.reasons.at(-1).text, /normal for a regulated stablecoin/);
+});

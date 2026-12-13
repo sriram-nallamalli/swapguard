@@ -19,6 +19,13 @@ export const KNOWN = {
   PYUSD: "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
 };
 
+/**
+ * Tokens whose issuer keeps mint or freeze authority on purpose: regulated stablecoins
+ * (Circle, Tether, Paxos) and liquid staking tokens. For these the flags are expected,
+ * so Swap Guard notes them instead of blocking.
+ */
+export const ISSUER_CONTROLLED = new Set([USDC, KNOWN.USDT, KNOWN.PYUSD, KNOWN.JITOSOL, KNOWN.MSOL]);
+
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const num = (x) => {
   const n = Number(x);
@@ -168,7 +175,10 @@ export function judge({ quote, inTok, outTok, outInfo, policy = {} }) {
     else if (share > p.maxShareOfLiquidity) raise(1, `This trade is ${pct(share, 1)} of ${outTok.symbol}'s ${usd(outTok.liqUsd)} DEX liquidity, so selling it back will move the price.`);
   }
 
-  if (outInfo) {
+  if (outInfo && ISSUER_CONTROLLED.has(outTok.address) && (outInfo.freezeAuthority || outInfo.mintAuthority)) {
+    if (outInfo.honeypot) raise(2, `Coingecko flags ${outTok.symbol} as a honeypot: it can be bought but not sold.`);
+    raise(0, `${outTok.symbol}'s issuer can mint or freeze, which is normal for a regulated stablecoin or staking token.`);
+  } else if (outInfo) {
     if (outInfo.honeypot) raise(2, `Coingecko flags ${outTok.symbol} as a honeypot: it can be bought but not sold.`);
     if (outInfo.freezeAuthority) raise(p.blockFreezable ? 2 : 1, `${outTok.symbol}'s creator can still freeze balances, so tokens received could be locked.`);
     if (outInfo.mintAuthority) raise(1, `${outTok.symbol}'s creator can still mint more, which can dilute the price.`);

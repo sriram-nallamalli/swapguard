@@ -92,11 +92,11 @@ share        = input value / output token's DEX liquidity
 | No Jupiter route, or no Coingecko price | block |
 | gap ≥ 3%, or Jupiter's own price impact ≥ 3% | block |
 | Output token liquidity < $10,000 | block |
-| Honeypot flag, or freeze authority set | block |
+| Honeypot flag, or freeze authority set (except USDC, USDT, PYUSD, JitoSOL and mSOL, whose issuers keep it on purpose) | block |
 | gap ≥ 1% | warn |
 | gap ≤ −5% (quote far better than market, so one price is stale) | warn |
 | share > 2% of liquidity | warn |
-| Mint authority set | warn |
+| Mint authority set (same exceptions) | warn |
 
 Every threshold can be changed per call (`warnBps`, `blockBps`) or in `DEFAULT_POLICY` in `src/guard.js`.
 
@@ -108,7 +108,7 @@ Needs Node 20 or later. No dependencies.
 git clone https://github.com/sriram-nallamalli/swapguard
 cd swapguard
 cp .env.example .env     # optional: add a Coingecko key
-npm test                 # 23 tests, offline, using recorded API responses
+npm test                 # 24 tests, offline, using recorded API responses
 node cli.js 2 SOL USDC   # live check
 npx serve .              # or any static server, then open http://localhost:3000
 ```
