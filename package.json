@@ -1,0 +1,13 @@
+{
+  "name": "swap-guard",
+  "version": "1.0.0",
+  "description": "A pre-trade check for Solana AI agents: compares a Jupiter quote with Coingecko's on-chain market price and blocks bad swaps. MCP server, CLI and web page.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "swap-guard": "cli.js", "swap-guard-mcp": "mcp.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "mcp": "node mcp.js"
+  }
+}

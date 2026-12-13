@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swap Guard: a price check before your agent signs a Solana swap</title>
+  <meta name="description" content="Compares a Jupiter quote with Coingecko's on-chain market price, the token's DEX liquidity and its safety flags, and tells an AI agent go, warn or block.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Swap Guard</div>
+    <p class="tag">A price check your AI agent calls before it signs a Solana swap. Go, warn or block, with the numbers behind it.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="in-title">
+      <h1 id="in-title">Check a swap</h1>
+      <div class="row">
+        <label class="field">Sell <input id="amount" type="number" min="0" step="any" value="2" aria-label="Amount to sell"></label>
+        <input id="from" class="mint" type="text" spellcheck="false" autocomplete="off" value="SOL" aria-label="Token to sell" list="known">
+        <span class="or">for</span>
+        <input id="to" class="mint" type="text" spellcheck="false" autocomplete="off" value="USDC" aria-label="Token to buy" list="known">
+        <button id="go" class="primary" type="button">Check swap</button>
+      </div>
+      <datalist id="known"></datalist>
+      <p class="hint">Type a symbol (SOL, USDC, USDT, JUP, BONK, WIF, JITOSOL, MSOL, PYUSD) or paste any Solana mint address. Read-only: nothing is signed or sent.</p>
+      <div class="row presets">
+        <span class="or">Try:</span>
+        <button class="small" type="button" data-p="2,SOL,USDC">2 SOL to USDC</button>
+        <button class="small" type="button" data-p="25000,USDC,BONK">$25,000 into BONK</button>
+        <button class="small" type="button" data-p="20000,USDC,8J69rbLTzWWgUJziFY8jeu5tDwEPBwUz4pKBMr5rpump">$20,000 into WOJAK</button>
+      </div>
+      <details>
+        <summary>Policy</summary>
+        <div class="controls">
+          <label>Warn when the quote is worse than market by <input id="warn" type="number" min="0" step="0.1" value="1">%</label>
+          <label>Block at <input id="block" type="number" min="0" step="0.1" value="3">%</label>
+        </div>
+      </details>
+    </section>
+
+    <section id="out" class="panel result" aria-live="polite" hidden>
+      <div id="verdict" class="verdict"></div>
+      <ul id="reasons" class="reasons"></ul>
+      <table id="nums" class="nums"></table>
+      <p id="sources" class="hint"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="agent-title">
+      <h1 id="agent-title">Use it from your agent</h1>
+      <p>Swap Guard is an MCP server with two tools, <code>check_swap</code> and <code>token_safety</code>. Add it to Claude Desktop, Cursor or any MCP client, and tell the agent to call <code>check_swap</code> before every swap and never sign on <code>block</code>.</p>
+      <pre><code>{
+  "mcpServers": {
+    "swap-guard": {
+      "command": "node",
+      "args": ["/path/to/swapguard/mcp.js"],
+      "env": { "COINGECKO_API_KEY": "optional" }
+    }
+  }
+}</code></pre>
+      <p>From a script or a trading loop, the CLI exits 0 for go, 1 for warn and 2 for block:</p>
+      <pre><code>node cli.js 2 SOL USDC
+node cli.js 20000 USDC 8J69rbLTzWWgUJziFY8jeu5tDwEPBwUz4pKBMr5rpump --block 200</code></pre>
+      <p class="hint">Code, tests and setup: <a href="https://github.com/sriram-nallamalli/swapguard">github.com/sriram-nallamalli/swapguard</a></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Market prices, liquidity and token safety data from <a href="https://www.coingecko.com/">CoinGecko</a> (on-chain API). Swap quotes from <a href="https://jup.ag/">Jupiter</a>.
+  </footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

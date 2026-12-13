@@ -1,0 +1,15 @@
+{
+  "inputMint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+  "inAmount": "2000000000",
+  "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "outAmount": "1461230000",
+  "otherAmountThreshold": "1446617700",
+  "swapMode": "ExactIn",
+  "slippageBps": 100,
+  "priceImpactPct": "0.0009",
+  "routePlan": [
+    { "swapInfo": { "ammKey": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9", "label": "Meteora DLMM", "inputMint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN", "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "inAmount": "2000000000", "outAmount": "1461230000" }, "percent": 100 }
+  ],
+  "contextSlot": 300000000,
+  "timeTaken": 0.01
+}
