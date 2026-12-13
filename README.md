@@ -15,7 +15,7 @@ Each answer comes with plain reasons and the numbers behind them, so the agent (
 Track: **AI Agents** (Long Tail hackathon by Coingecko API and Superteam). It builds the track's own idea, a price check for agent trades.
 
 Live page: https://sriram-nallamalli.github.io/swapguard/
-Demo video: https://sriram-nallamalli.github.io/swapguard/docs/demo.mp4
+Demo video (69 seconds): https://sriram-nallamalli.github.io/swapguard/docs/demo.mp4
 
 ## Three ways to use it
 
@@ -56,8 +56,17 @@ Exit code 0 means go, 1 warn, 2 block, 3 error, so a shell script or agent loop 
 
 Open the live page, type an amount and two tokens, or press one of the examples. The page calls Coingecko and Jupiter straight from your browser; no key and no server.
 
-![Swap Guard verdict for a large trade into a thin token](docs/screenshot-block.png)
-![Swap Guard verdict for a normal SOL to USDC swap](docs/screenshot-go.png)
+Live checks on 13 Dec 2026:
+
+| Swap | Verdict | Why |
+| --- | --- | --- |
+| 2 SOL to USDC | go | Quote within 0.2% of market, USDC has $293M of DEX liquidity |
+| $25,000 USDC to Bonk | warn | Quote 1.29% below market on a 4-hop route through $1.26M of liquidity |
+| $20,000 USDC to WOJAK | block | Quote 17.6% below market, Jupiter reports 18% price impact, trade is 9.4% of liquidity |
+
+![Go: 2 SOL to USDC](docs/screenshot-go.png)
+![Warn: $25,000 into Bonk](docs/screenshot-warn.png)
+![Block: $20,000 into WOJAK](docs/screenshot-block.png)
 
 ## How Coingecko API is used
 
