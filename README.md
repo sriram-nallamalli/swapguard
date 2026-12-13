@@ -12,7 +12,7 @@ Swap Guard takes a planned swap, compares Jupiter's quote with Coingecko's on-ch
 
 Each answer comes with plain reasons and the numbers behind them, so the agent (or the person watching it) can see why.
 
-Track: **AI Agents** (Long Tail hackathon by Coingecko API and Superteam). It builds the track's own idea, a price check for agent trades.
+Track: **AI Agents** (Long Tail hackathon by Coingecko API and Superteam). It builds the track's own idea, a price check for agent trades. Built from 13 Dec 2026.
 
 Live page: https://sriram-nallamalli.github.io/swapguard/
 Demo video (69 seconds): https://sriram-nallamalli.github.io/swapguard/docs/demo.mp4
